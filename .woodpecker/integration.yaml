@@ -32,13 +32,13 @@ services:
     image: *authentik_image
     environment: *authentik_env
     commands:
-      - ak server
+      - cd / && ak server
 
   - name: authentik-worker
     image: *authentik_image
     environment: *authentik_env
     commands:
-      - ak worker
+      - cd / && ak worker
 
   - name: dex
     image: ghcr.io/dexidp/dex:v2.44.0
