@@ -1,5 +1,5 @@
-azugo.io/auth v0.5.2 h1:6jzE9C9lpCVOZ2qXrsm1P0i9nOXrq7yMpJixhrBINaA=
-azugo.io/auth v0.5.2/go.mod h1:qjgARKFNLlu/B/svTlX7B7jaLomCiIZTM8ab0F07Ro8=
+azugo.io/auth v0.5.3 h1:AY5zwJ8m7wTVBDp+jG5x5eFiZnrLdOgDUI6VT0IV+Nk=
+azugo.io/auth v0.5.3/go.mod h1:XxS46kKRE8Hrerz7RkcQdtJE1WHBtB1dA3fKj/3TMDY=
 azugo.io/azugo v0.52.0 h1:KrmObMbQgRkr+tZFuTpHzDXm1iob+IaGROy15z5MZyQ=
 azugo.io/azugo v0.52.0/go.mod h1:7hsENw4/eGpc6cjbyJ+ni/52QShx762+58FlEADeaeU=
 azugo.io/core v0.52.1 h1:LvTNxO19St9/z/nCnsNXViF9CHAmNOPnBnPDG+DpejQ=
@@ -38,8 +38,8 @@ github.com/go-viper/mapstructure/v2 v2.5.0 h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPE
 github.com/go-viper/mapstructure/v2 v2.5.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
 github.com/goccy/go-json v0.12.0 h1:pD+oWouAiz4yruwXIt/iT+lOMeyhr1aTtxzaMP/RgVI=
 github.com/goccy/go-json v0.12.0/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
-github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
-github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
+github.com/golang-jwt/jwt/v5 v5.4.0 h1:jJN4zDEjOuLrf58D7fEGYMrWDiGczMt+IavHmCc8lvM=
+github.com/golang-jwt/jwt/v5 v5.4.0/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=

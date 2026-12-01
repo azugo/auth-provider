@@ -1,0 +1,62 @@
+when:
+  branch:
+    - main
+  event:
+    - push
+    - pull_request
+
+variables:
+  - &authentik_image ghcr.io/goauthentik/server:2026.8.6
+  - &authentik_env
+    AUTHENTIK_SECRET_KEY: integration-test-secret-key-0123456789abcdef
+    AUTHENTIK_POSTGRESQL__HOST: postgres
+    AUTHENTIK_POSTGRESQL__USER: authentik
+    AUTHENTIK_POSTGRESQL__NAME: authentik
+    AUTHENTIK_POSTGRESQL__PASSWORD: authentik
+    AUTHENTIK_BOOTSTRAP_PASSWORD: akadmin-integration
+    AUTHENTIK_BOOTSTRAP_TOKEN: integration-test-token-0123456789
+    AUTHENTIK_BOOTSTRAP_EMAIL: akadmin@example.com
+    AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+    AUTHENTIK_DISABLE_STARTUP_ANALYTICS: "true"
+    AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+
+services:
+  - name: postgres
+    image: postgres:18.6-trixie
+    environment:
+      POSTGRES_USER: authentik
+      POSTGRES_DB: authentik
+      POSTGRES_PASSWORD: authentik
+
+  - name: authentik
+    image: *authentik_image
+    environment: *authentik_env
+    commands:
+      - ak server
+
+  - name: authentik-worker
+    image: *authentik_image
+    environment: *authentik_env
+    commands:
+      - ak worker
+
+  - name: dex
+    image: ghcr.io/dexidp/dex:v2.44.0
+    environment:
+      DEX_ISSUER: http://dex:5556/dex
+    commands:
+      - docker-entrypoint dex serve "$$PWD/integration/testdata/dex.yaml"
+
+steps:
+  - name: test
+    image: golang:1.27-alpine
+    pull: true
+    environment:
+      CGO_ENABLED: 0
+      DEX_ISSUER: http://dex:5556/dex
+      AUTHENTIK_URL: http://authentik:9000
+      AUTHENTIK_TOKEN: integration-test-token-0123456789
+    commands:
+      - go mod download
+      - sh integration/wait.sh
+      - go test -tags integration -count=1 -v ./integration/
