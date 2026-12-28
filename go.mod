@@ -3,16 +3,16 @@ module azugo.io/auth-provider
 go 1.26.0
 
 require (
-	azugo.io/auth v0.6.0
+	azugo.io/auth v0.7.0
 	github.com/go-quicktest/qt v1.102.0
 	github.com/goccy/go-json v0.12.0
 	github.com/golang-jwt/jwt/v5 v5.4.0
 )
 
 require (
-	azugo.io/azugo v0.53.2 // indirect
-	azugo.io/core v0.52.3 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.0 // indirect
+	azugo.io/azugo v0.53.3 // indirect
+	azugo.io/core v0.53.0 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.5 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dgraph-io/ristretto/v2 v2.4.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
@@ -40,7 +40,7 @@ require (
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/valkey-io/valkey-go v1.0.81 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
-	github.com/valyala/fasthttp v1.84.0 // indirect
+	github.com/valyala/fasthttp v1.85.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
